@@ -266,6 +266,7 @@ const [inTok,setInTok]=useState(200000);
 const [outTok,setOutTok]=useState(50000);
 const [menuOpen,setMenuOpen]=useState(false);
 const [showTop,setShowTop]=useState(false);
+useEffect(()=>{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('js-reveal');const els=document.querySelectorAll('.wrap');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.04,rootMargin:'0px 0px -4% 0px'});els.forEach(el=>io.observe(el));return ()=>io.disconnect();},[]);
 useEffect(()=>{const f=()=>setShowTop(window.scrollY>600);f();window.addEventListener('scroll',f,{passive:true});return ()=>window.removeEventListener('scroll',f);},[]);
 useEffect(()=>{const l=localStorage.getItem('acr-lang-v2');if(l==='bn'||l==='en')setLang(l);const d=localStorage.getItem('acr-theme-v2');if(d)setDark(d==='dark');},[]);
 useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('acr-theme-v2',dark?'dark':'light');},[dark]);
@@ -313,7 +314,7 @@ return <main id="top">
 <section id="sim" className="wrap">
 <p className="kick2">{t.simK}</p><h2>{t.simT}</h2><p className="lead">{t.simSub}</p>
 <div className="simGrid"><div className="guardList">
-{guards.map((g,i)=><button key={i} className={'guard '+(on[i]?'on':'')} onClick={()=>setOn(on.map((v,j)=>j===i?!v:v))}>
+{guards.map((g,i)=><button key={i} className={'guard '+(on[i]?'on':'')} aria-pressed={on[i]} onClick={()=>setOn(on.map((v,j)=>j===i?!v:v))}>
 <span className="gIcon">{g.icon}</span><span className="gTxt"><b>{g[lang][0]}</b><small>{g[lang][1]}</small></span>
 <span className="switch"><i/></span></button>)}
 </div>
@@ -328,7 +329,7 @@ return <main id="top">
 
 <section id="scenarios" className="wrap">
 <p className="kick2">{t.scenK}</p><h2>{t.scenT}</h2><p className="lead">{t.scenSub}</p>
-<div className="chipRow">{scenarios.map((s,i)=><button key={i} className={scen===i?'chipBtn act':'chipBtn'} onClick={()=>setScen(i)}>{s.icon} {p(lang,s.title)}</button>)}</div>
+<div className="chipRow">{scenarios.map((s,i)=><button key={i} className={scen===i?'chipBtn act':'chipBtn'} aria-pressed={scen===i} onClick={()=>setScen(i)}>{s.icon} {p(lang,s.title)}</button>)}</div>
 <article className={'scenCard '+scClass}>
 <h3>{sc.icon} {p(lang,sc.title)}</h3>
 <p className="scenSetup">{p(lang,sc.setup)}</p>
@@ -338,7 +339,7 @@ return <main id="top">
 
 <section id="feed" className="wrap">
 <p className="kick2">{t.feedK}</p><h2>{t.feedT}</h2>
-<div className="chipRow">{cats.map(([id,label])=><button key={id} className={cat===id?'chipBtn act':'chipBtn'} onClick={()=>setCat(id)}>{p(lang,label)}</button>)}</div>
+<div className="chipRow">{cats.map(([id,label])=><button key={id} className={cat===id?'chipBtn act':'chipBtn'} aria-pressed={cat===id} onClick={()=>setCat(id)}>{p(lang,label)}</button>)}</div>
 <div className="cards">{shownFeed.map(({f,i})=><article key={i} className="card">
 <img src={img(f.img)} alt=""/><div className="cardIn">
 <div className="meta"><span>{f.date}</span><span>{f.src}</span></div>
@@ -358,7 +359,7 @@ return <main id="top">
 <section id="deep" className="wrap">
 <p className="kick2">{t.deepK}</p><h2>{t.deepT}</h2><p className="lead">{t.deepSub}</p>
 {chapters.map((c,i)=><article key={i} className="chapter">
-<button className="chapterHead" onClick={()=>setOpenChapter(openChapter===i?-1:i)}>
+<button className="chapterHead" aria-expanded={openChapter===i} onClick={()=>setOpenChapter(openChapter===i?-1:i)}>
 <span>{c.icon} {p(lang,c.title)}</span><span>{openChapter===i?'−':'+'}</span></button>
 {openChapter===i&&<div className="chapterBody"><img src={img(c.img)} alt=""/>
 {c.body.map((para,j)=><p key={j}>{p(lang,para)}</p>)}</div>}
@@ -402,7 +403,7 @@ return <main id="top">
 <div className="progress"><i style={{width:`${doneCount/flatChecks.length*100}%`}}/></div>
 <p className="progTxt">{doneCount}/{flatChecks.length} {t.done}</p>
 {checkGroups.map((g,gi)=><div key={gi}><h3 className="checkGroup">{p(lang,g.title)}</h3>
-{g.items.map((c)=>{checkIdx++;const i=checkIdx;return <button key={i} className={'check '+(checked[i]?'done':'')} onClick={()=>setChecked(checked.map((v,j)=>j===i?!v:v))}>
+{g.items.map((c)=>{checkIdx++;const i=checkIdx;return <button key={i} className={'check '+(checked[i]?'done':'')} aria-pressed={checked[i]} onClick={()=>setChecked(checked.map((v,j)=>j===i?!v:v))}>
 <span>{checked[i]?'✅':c.icon}</span>{p(lang,c.text)}</button>;})}</div>)}
 <button className="reset" onClick={()=>setChecked(flatChecks.map(()=>false))}>{t.reset}</button>
 </div></section>
@@ -421,7 +422,7 @@ return <main id="top">
 
 <section id="glossary" className="wrap">
 <p className="kick2">{t.glossK}</p><h2>{t.glossT}</h2><p className="lead">{t.glossSub}</p>
-<input className="searchBox" value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.search}/>
+<input className="searchBox" type="search" aria-label={t.search} value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.search}/>
 <div className="glossGrid">{gloss.map((g,i)=><article key={i} className="glossCard">
 <h3>{g.term}</h3><p>{p(lang,g.def)}</p></article>)}</div>
 {gloss.length===0&&<p className="lead">{lang==='en'?'No term matches that search yet.':'ওই খোঁজে কোনো শব্দ মিলল না।'}</p>}
@@ -435,7 +436,7 @@ return <main id="top">
 <section id="faq" className="wrap">
 <p className="kick2">{t.faqK}</p><h2>{t.faqT}</h2>
 {faqs.map((f,i)=><div key={i} className="faq">
-<button onClick={()=>setOpenFaq(openFaq===i?-1:i)}>{p(lang,f.q)}<span>{openFaq===i?'−':'+'}</span></button>
+<button aria-expanded={openFaq===i} onClick={()=>setOpenFaq(openFaq===i?-1:i)}>{p(lang,f.q)}<span>{openFaq===i?'−':'+'}</span></button>
 {openFaq===i&&<p>{p(lang,f.a)}</p>}</div>)}
 </section>
 
