@@ -319,3 +319,159 @@ html.js-reveal .wrap.in{opacity:1;transform:none}
   *,*::before,*::after{transition:none!important;animation:none!important}
   html.js-reveal .wrap{opacity:1;transform:none}
 }
+
+/* =====================================================================
+   Premium theme refinement — rich near-black navy dark + professional light
+   (fixes phone dark screenshot: invisible nav icons, washed hero, dull cards)
+   ===================================================================== */
+html{color-scheme:light;background:#f4f6f9}
+html[data-theme="dark"]{color-scheme:dark;background:#05080f}
+:root{
+  --bg:#f4f6f9;--card:#ffffff;--card2:#f8fafc;--text:#0a1424;--muted:#4c5a6f;--faint:#71809a;
+  --line:rgba(10,20,36,.10);--line2:rgba(10,20,36,.18);
+  --accent:#0b7268;--accent-strong:#095e55;--accent-ink:#ffffff;--soft:rgba(11,114,104,.08);
+  --nav:rgba(255,255,255,.84);
+  --nav-btn:#ffffff;--nav-btn-line:#c3cedd;--nav-btn-ink:#0a1424;
+  --seg-bg:#e9eef4;--seg-ink:#43536b;
+}
+html[data-theme="dark"]{
+  --bg:#05080f;--card:#0b1220;--card2:#0e1728;--text:#f4f7fc;--muted:#aebdd2;--faint:#8b9bb4;
+  --line:rgba(148,184,255,.13);--line2:rgba(148,184,255,.24);
+  --accent:#2bc4b2;--accent-strong:#4fd8c4;--accent-ink:#02201c;--soft:rgba(43,196,178,.11);
+  --track:#1c2940;--good:#2bc4b2;--mid:#f5b84c;--bad:#fb7d94;
+  --good-bg:rgba(43,196,178,.09);--mid-bg:rgba(245,184,76,.09);--bad-bg:rgba(251,125,148,.09);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 22px 48px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.045);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.5),0 36px 72px -32px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+  --ring:0 0 0 3px rgba(43,196,178,.38);
+  --nav:rgba(5,10,19,.86);
+  --nav-btn:rgba(255,255,255,.08);--nav-btn-line:rgba(255,255,255,.26);--nav-btn-ink:#ffffff;
+  --seg-bg:rgba(255,255,255,.07);--seg-ink:#c9d6ea;
+}
+body{transition:background-color .25s ease,color .25s ease}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(1100px 520px at 85% -120px,rgba(43,196,178,.10),transparent 60%),
+    radial-gradient(900px 600px at -10% 240px,rgba(56,96,180,.12),transparent 55%),
+    linear-gradient(180deg,#070c16 0%,#05080f 420px,#04070d 100%);
+  background-attachment:fixed;
+}
+
+/* glass navbar: always readable, icons never dark-on-dark */
+.bar{box-shadow:0 10px 32px -18px rgba(2,8,20,.45)}
+html[data-theme="dark"] .bar{border-bottom-color:rgba(148,184,255,.18)}
+.brandTxt{color:var(--text)}
+.brandTxt small{color:var(--muted)}
+.iconBtn{background:var(--nav-btn);border:1.5px solid var(--nav-btn-line);color:var(--nav-btn-ink);
+  box-shadow:0 2px 10px -4px rgba(2,8,20,.45)}
+.iconBtn:hover{border-color:var(--accent);color:var(--accent-strong)}
+html[data-theme="dark"] .iconBtn:hover{color:#7de8d8;background:rgba(43,196,178,.14)}
+.iconBtn svg{width:20px;height:20px;display:block}
+.icoMoon{display:none!important}
+html[data-theme="light"] .icoSun{display:none!important}
+html[data-theme="light"] .icoMoon{display:block!important}
+.seg{background:var(--seg-bg);border:1.5px solid var(--nav-btn-line);box-shadow:none}
+.seg button{color:var(--seg-ink)}
+.seg button.act{background:linear-gradient(145deg,#17a08f,#0b7268);color:#ffffff;box-shadow:0 6px 16px -6px rgba(11,114,104,.7)}
+html[data-theme="dark"] .seg button.act{background:linear-gradient(145deg,#35d3bf,#1fae9d);color:#02201c;box-shadow:0 6px 18px -6px rgba(43,196,178,.65)}
+.mobileMenu a{background:var(--card2);border-color:var(--line2);color:var(--text)}
+.navLinks a{color:var(--muted)}
+.navLinks a:hover{color:var(--text)}
+
+/* hero: tame the washed purple/blue photo, text first */
+.hero{border-color:rgba(255,255,255,.20);background:#030912}
+.hero>img{filter:saturate(.68) contrast(1.10) brightness(.58)}
+.heroShade{background:
+  linear-gradient(100deg,rgba(2,7,16,.97) 6%,rgba(2,10,22,.92) 48%,rgba(3,14,26,.74) 100%),
+  linear-gradient(0deg,rgba(2,7,16,.94),transparent 58%),
+  radial-gradient(720px 360px at 88% 0%,rgba(43,196,178,.16),transparent 62%)}
+.heroIn h1{color:#ffffff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.sub{color:#d9e5f4}
+.kick{color:#7de8d8;border-color:rgba(125,232,216,.45);background:rgba(10,40,38,.55)}
+.btn{background:linear-gradient(145deg,#35d3bf,#1fae9d);color:#02201c;box-shadow:0 16px 34px -12px rgba(43,196,178,.65)}
+.btn:hover{background:linear-gradient(145deg,#5eead4,#2bc4b2)}
+.chip{border-color:rgba(255,255,255,.40);color:#eef6ff;background:rgba(255,255,255,.09)}
+.stats{background:rgba(3,10,20,.82);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.stats div{border-color:rgba(255,255,255,.14)}
+.stats b{color:#ffffff}
+.stats b::after{content:"";display:block;width:26px;height:3px;border-radius:3px;margin-top:8px;
+  background:linear-gradient(90deg,#2bc4b2,rgba(43,196,178,.15))}
+.stats span{color:#c6d4e8}
+
+/* elevated cards, hairline borders, readable body copy in dark */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .guard,
+html[data-theme="dark"] .chapter,
+html[data-theme="dark"] .modelCard,
+html[data-theme="dark"] .flowCard,
+html[data-theme="dark"] .playCard,
+html[data-theme="dark"] .rung,
+html[data-theme="dark"] .myth,
+html[data-theme="dark"] .faq,
+html[data-theme="dark"] .sourceCard,
+html[data-theme="dark"] .glossCard,
+html[data-theme="dark"] .tocRow a,
+html[data-theme="dark"] .chipBtn{
+  background:linear-gradient(180deg,#0d1626,#0a111f);
+  border-color:rgba(148,184,255,.15);
+  box-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -28px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04);
+}
+html[data-theme="dark"] .meterCard,
+html[data-theme="dark"] .scenCard,
+html[data-theme="dark"] .calcCard,
+html[data-theme="dark"] .checkCard{
+  background:linear-gradient(180deg,#0e1829,#0a1120);
+  border-color:rgba(148,184,255,.17);
+}
+html[data-theme="dark"] .card img,
+html[data-theme="dark"] .chapterBody img{filter:brightness(.90) saturate(.92)}
+html[data-theme="dark"] .lead,
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .chapterBody p,
+html[data-theme="dark"] .modelCard p,
+html[data-theme="dark"] .flowCard p,
+html[data-theme="dark"] .playCard p,
+html[data-theme="dark"] .rung p,
+html[data-theme="dark"] .myth p,
+html[data-theme="dark"] .faq p,
+html[data-theme="dark"] .sourceCard p,
+html[data-theme="dark"] .glossCard p,
+html[data-theme="dark"] .tItem p,
+html[data-theme="dark"] .scenSetup,
+html[data-theme="dark"] .footGrid p{color:#aebdd2}
+html[data-theme="dark"] .kick2{color:#4fd8c4}
+html[data-theme="dark"] .card a,
+html[data-theme="dark"] .sourceCard a,
+html[data-theme="dark"] .footBottom a{color:#4fd8c4}
+html[data-theme="dark"] .meta span{color:#7de8d8;background:rgba(43,196,178,.12);border-color:rgba(43,196,178,.28)}
+html[data-theme="dark"] .gIcon,
+html[data-theme="dark"] .flowIcon{background:rgba(43,196,178,.12);border-color:rgba(43,196,178,.26)}
+html[data-theme="dark"] .check{background:#0e1728;border-color:rgba(148,184,255,.16);color:#eef3fb}
+html[data-theme="dark"] .need{background:#0e1728;color:#8b9bb4}
+html[data-theme="dark"] .searchBox{background:#0b1322;border-color:rgba(148,184,255,.28);color:#f4f7fc}
+html[data-theme="dark"] .searchBox::placeholder{color:#7e8fa9}
+html[data-theme="dark"] .miniBtn,
+html[data-theme="dark"] .meterBtns button,
+html[data-theme="dark"] .reset{background:#101b2e;border-color:rgba(148,184,255,.26);color:#eef3fb}
+html[data-theme="dark"] .calcOut div{background:rgba(43,196,178,.10);border-color:rgba(43,196,178,.26)}
+html[data-theme="dark"] .calcOut b{color:#7de8d8}
+html[data-theme="dark"] .siteFoot{background:#060b14;border-top-color:rgba(148,184,255,.16)}
+html[data-theme="dark"] .footLinks a{border-color:rgba(148,184,255,.28);color:#eef3fb;background:rgba(255,255,255,.04)}
+html[data-theme="dark"] .backTop{background:linear-gradient(145deg,#35d3bf,#1fae9d);color:#02201c;border-color:rgba(255,255,255,.25)}
+html[data-theme="dark"] .ringIn{background:#0a1120}
+html[data-theme="dark"] .switch{background:#263650}
+html[data-theme="dark"] .guard.on .switch{background:#1fae9d}
+
+/* light mode stays crisp and professional */
+html[data-theme="light"] .bar{box-shadow:0 10px 30px -20px rgba(10,20,36,.35)}
+html[data-theme="light"] .card,
+html[data-theme="light"] .guard,
+html[data-theme="light"] .chapter,
+html[data-theme="light"] .modelCard,
+html[data-theme="light"] .flowCard,
+html[data-theme="light"] .playCard,
+html[data-theme="light"] .rung,
+html[data-theme="light"] .myth,
+html[data-theme="light"] .faq,
+html[data-theme="light"] .sourceCard,
+html[data-theme="light"] .glossCard{border-color:rgba(10,20,36,.10)}
+html[data-theme="light"] .siteFoot{background:#ffffff}
