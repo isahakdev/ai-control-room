@@ -30,7 +30,7 @@ faqK:'QUESTIONS',faqT:'Plain answers',
 nextK:'WATCH LIST',nextT:'What to watch in the coming days',nextSub:'Open questions this week’s reporting left behind — the honest way to end a news edition.',
 srcK:'SOURCE ROOM',srcT:'Where every claim came from',srcSub:'Two dated roundups carried this edition. Read them before acting on anything here; primary lab posts should be checked for decisions that matter.',
 foot:'Built from public reporting dated 22–24 December 2026. Figures are the labs’ own reported numbers, not independent verification. Always check the primary source before acting.',
-live:'Predicted live address after approval'},
+live:'Live site'},
 bn:{brand:'এআই কন্ট্রোল রুম',tag:'২৪ ডিসেম্বর ২০২৬ · সেফটি সংস্করণ · বর্ধিত',heroK:'আজকের এআই',hero:'শক্তিশালী এজেন্ট এসে গেছে। এখন তৈরি হচ্ছে ব্রেক।',heroSub:'২২ থেকে ২৪ ডিসেম্বরের মধ্যে সবচেয়ে বড় এআই খবর ছিল না আরও বড় মডেল — ছিল নিয়ন্ত্রণ: গবেষণা শুরুর আগে সেফটি কেস, এজেন্টের ওপর নজরদার সুপারভাইজার, আর এআই-সহায়ক সাইবার হামলা থেকে কঠিন শিক্ষা। এই বর্ধিত সংস্করণে আরও গভীরে যাওয়া হয়েছে: সুরক্ষা পরীক্ষা করুন, হামলার সিনারিও চালিয়ে দেখুন, মডেল তুলনা করুন, প্লেবুক পড়ুন, আর প্রতিটি শব্দ সহজ ভাষায় শিখুন — ইংরেজি আগে, পুরো বাংলা এক ট্যাপ দূরে।',
 start:'কন্ট্রোল রুমে ঢুকুন',sources:'২৪ ডিসে ২০২৬-এ যাচাই করা সূত্র',contents:'এই সংস্করণে যা আছে',
 simK:'ইন্টারঅ্যাক্টিভ সিমুলেশন',simT:'আপনার এজেন্ট সুরক্ষা-স্তর সাজান',simSub:'প্রতিটি সুরক্ষা চালু বা বন্ধ করুন। দেখুন ঝুঁকির ছবি কীভাবে বদলায় — এ সপ্তাহে ল্যাবগুলো যা জানিয়েছে তারই প্রতিচ্ছবি: একটা সুইচে এজেন্ট নিরাপদ হয় না, স্তরে স্তরে হয়।',
@@ -54,7 +54,7 @@ faqK:'প্রশ্নোত্তর',faqT:'সহজ উত্তর',
 nextK:'নজরদারি তালিকা',nextT:'আগামী দিনগুলোতে যা লক্ষ রাখবেন',nextSub:'এ সপ্তাহের প্রতিবেদন যেসব খোলা প্রশ্ন রেখে গেছে — সংবাদ সংস্করণ শেষ করার সৎ উপায়।',
 srcK:'সূত্র-ঘর',srcT:'প্রতিটি দাবি কোথা থেকে এলো',srcSub:'দুটি তারিখযুক্ত রাউন্ডআপ এই সংস্করণ বহন করেছে। এখানকার কিছুতে ব্যবস্থা নেওয়ার আগে সেগুলো পড়ুন; গুরুত্বপূর্ণ সিদ্ধান্তে ল্যাবের মূল পোস্ট যাচাই করা উচিত।',
 foot:'২২–২৪ ডিসেম্বর ২০২৬ তারিখের প্রকাশ্য প্রতিবেদন থেকে তৈরি। সংখ্যাগুলো ল্যাবগুলোর নিজেদের জানানো হিসাব, স্বতন্ত্র যাচাই নয়। ব্যবস্থা নেওয়ার আগে সবসময় মূল সূত্র দেখুন।',
-live:'অনুমোদনের পর সম্ভাব্য লাইভ ঠিকানা'}
+live:'লাইভ সাইট'}
 };
 
 const navItems:[string,Pair][]=[
@@ -264,6 +264,9 @@ const [openFaq,setOpenFaq]=useState(0);
 const [query,setQuery]=useState('');
 const [inTok,setInTok]=useState(200000);
 const [outTok,setOutTok]=useState(50000);
+const [menuOpen,setMenuOpen]=useState(false);
+const [showTop,setShowTop]=useState(false);
+useEffect(()=>{const f=()=>setShowTop(window.scrollY>600);f();window.addEventListener('scroll',f,{passive:true});return ()=>window.removeEventListener('scroll',f);},[]);
 useEffect(()=>{const l=localStorage.getItem('acr-lang-v2');if(l==='bn'||l==='en')setLang(l);const d=localStorage.getItem('acr-theme-v2');if(d)setDark(d==='dark');},[]);
 useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('acr-theme-v2',dark?'dark':'light');},[dark]);
 const pick=(l:Lang)=>{setLang(l);localStorage.setItem('acr-lang-v2',l);};
@@ -280,12 +283,17 @@ const gloss=glossary.filter(g=>g.term.toLowerCase().includes(query.toLowerCase()
 const opus=(inTok/1e6)*4+(outTok/1e6)*20;
 const sonnet=(inTok/1e6)*2+(outTok/1e6)*10;
 let checkIdx=-1;
-return <main>
-<header className="bar"><div className="brand">⬢ {t.brand}<span>{t.tag}</span></div>
+return <main id="top">
+<header className="bar">
+<a className="brand" href="#top" onClick={()=>setMenuOpen(false)}><span className="logoMark" aria-hidden="true">⬢</span><span className="brandTxt">{t.brand}<small>{t.tag}</small></span></a>
+<nav className="navLinks" aria-label="Sections">{navItems.filter(([h])=>['#sim','#feed','#deep','#models','#checklist','#sources'].includes(h)).map(([href,label])=><a key={href} href={href}>{p(lang,label)}</a>)}</nav>
 <div className="tools">
-<div className="seg"><button className={lang==='en'?'act':''} onClick={()=>pick('en')}>EN</button><button className={lang==='bn'?'act':''} onClick={()=>pick('bn')}>বাংলা</button></div>
-<button className="iconBtn" aria-label="Theme" onClick={()=>setDark(!dark)}>{dark?'☀️':'🌙'}</button>
-</div></header>
+<div className="seg" role="group" aria-label="Language"><button className={lang==='en'?'act':''} onClick={()=>pick('en')}>EN</button><button className={lang==='bn'?'act':''} onClick={()=>pick('bn')}>বাংলা</button></div>
+<button className="iconBtn" aria-label={dark?(lang==='en'?'Switch to light theme':'হালকা থিম'):(lang==='en'?'Switch to dark theme':'ডার্ক থিম')} onClick={()=>setDark(!dark)}>{dark?'☀️':'🌙'}</button>
+<button className="iconBtn burger" aria-label={lang==='en'?'Menu':'মেনু'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?'✕':'☰'}</button>
+</div>
+{menuOpen&&<nav className="mobileMenu" aria-label="All sections">{navItems.map(([href,label])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{p(lang,label)}</a>)}</nav>}
+</header>
 
 <section className="hero">
 <img src={img('photo-1677442136019-21780ecad995')} alt="AI neural artwork"/>
@@ -445,7 +453,16 @@ return <main>
 <a href={s.url} target="_blank" rel="noreferrer">{s.url} ↗</a></article>)}
 </section>
 
-<footer className="wrap foot"><p>{t.foot}</p>
-<p className="liveUrl">{t.live}: <b>https://isahakdev.github.io/ai-control-room/</b></p>
-<p>AI Control Room · 24 December 2026</p></footer>
+<footer className="siteFoot"><div className="footGrid">
+<div><a className="brand footBrand" href="#top"><span className="logoMark" aria-hidden="true">⬢</span><span className="brandTxt">{t.brand}<small>{t.tag}</small></span></a>
+<p>{t.foot}</p>
+<p className="authorLine">{lang==='en'?'Built by':'তৈরি করেছেন'} <b>Isahak Ali</b> · {lang==='en'?'Web developer building modern websites with AI':'AI দিয়ে আধুনিক ওয়েবসাইট বানানো ওয়েব ডেভেলপার'} · Dinajpur, Bangladesh</p>
+<p className="footLinks"><a href="https://github.com/isahakdev" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/md-isahak-ali" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:mdisahakali354@gmail.com">Email ↗</a></p></div>
+<nav aria-label="Footer sections"><h3>{t.contents}</h3>{navItems.slice(0,7).map(([href,label])=><a key={href} href={href}>{p(lang,label)}</a>)}</nav>
+<div><h3>{lang==='en'?'Sources':'সূত্র'}</h3>{sourceList.map((x,i)=><a key={i} className="footSrc" href={x.url} target="_blank" rel="noreferrer">{x.name} · {x.date} ↗</a>)}
+<p className="liveUrl">{t.live}: <b>https://isahakdev.github.io/ai-control-room/</b></p></div>
+</div>
+<div className="footBottom"><span>© 2026 Isahak Ali · AI Control Room</span><a href="#top">{lang==='en'?'Back to top ↑':'উপরে ফিরুন ↑'}</a></div>
+</footer>
+{showTop&&<button className="backTop" aria-label={lang==='en'?'Back to top':'উপরে ফিরুন'} onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}>↑</button>}
 </main>}
